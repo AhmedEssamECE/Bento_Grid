@@ -1,0 +1,330 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400 500;
+  src: url("../assets/fonts/DMSans-VariableFont_opsz,wght.ttf");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 400 500;
+  src: url("../assets/fonts/DMSans-Italic-VariableFont_opsz,wght.ttf");
+}
+
+:root {
+  --primary-subdued: hsl(254, 88%, 90%);
+  --primary-base: hsl(256, 67%, 59%);
+  --accent-subdued: hsl(31, 66%, 93%);
+  --accent-base: hsl(39, 100%, 71%);
+  --white: hsl(0, 0%, 100%);
+  --off-white: hsl(0, 0%, 96%);
+  --black: hsl(0, 0%, 7%);
+
+  --fs-reg: 1.25rem;
+
+  --fs-md: 2.25rem;
+  --fs-lg: 3rem;
+  --fs-xl: 4rem;
+}
+@layer reset {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  ul,
+  ol,
+  figure {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 500;
+    
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+@layer base {
+  html {
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.3;
+  }
+
+  body {
+    margin: 32px;
+    color: var(--black);
+    font-size: var(--fs-reg);
+    background: var(--off-white);
+  }
+
+  h1,
+  h2 {
+    color: var(--heading-foreground, inherit);
+    font-size: var(--heading-font-size, var(--fs-md));
+    line-height: 1.1;
+    text-wrap: balance;
+
+    span {
+      display: var(--heading-span-display, inline);
+      color: var(--heading-span-foreground, var(--black));
+      font-size: var(--heading-span-font-size, inherit);
+      font-style: var(--heading-span-style, normal);
+    }
+   
+  }
+}
+
+@layer layout {
+
+ .bento-grid{
+    display: grid;
+    gap: 24px;
+    max-inline-size: 1200px;
+    margin-inline: auto;
+    grid-template-areas: "one"
+    "two"
+    "three"
+    "four"
+    "five"
+    "six"
+    "seven"
+    "eight";
+        @media(width>660px) {
+        grid-template-areas: 
+        " one one "
+        "two three"
+        "four six"
+        "four seven"
+        "five eight"
+        
+    }
+    @media(width>900px) {
+        grid-template-areas: "seven one one four"
+        "seven two three four"
+        "eight two three four"
+        "eight six five five"
+        
+    }
+   
+ }
+ .bento-grid >*{
+    background-color: var(--bento-card-surface,var(--white));
+    padding: var(--bent-card-padding,2rem);
+    border-radius: var(--bent-card-radius-border,21px);
+    color: var(--bento-card-color,var(--black));
+       display: grid;
+    gap: var(--bent-card-grid,32px);
+     align-content: center;
+     justify-items: center;
+     text-align: center;
+     overflow: clip;
+ }
+ .bento-grid >img{
+    max-width: 100%;
+    width: 100%;
+ }
+ .bento-grid >:nth-child(1){
+    --heading-font-size: var(--fs-xl);
+    --bento-card-surface: var(--primary-base);
+    --bento-card-color: var(--white);
+    padding: 46px;
+    gap: 16px;
+    grid-area: one;
+ 
+    span{
+        color: var(--accent-base);
+    }
+    img{
+        width: 70%;
+    }
+           @media (width>960px) {
+            img{
+                width: 45%;
+            }
+
+           }
+    
+ }
+ .bento-grid >:nth-child(2){
+    grid-area: two;
+     justify-items: start;
+     text-align: start;
+     font-size: var(--fs-md);
+    img{
+        order: -1;
+        filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .124));
+        border-radius: 100vw;
+    }
+    color: var(--black);
+       @media (width>960px) {
+            img{
+                width: 150%;
+                max-width:none;
+            }
+
+           }
+        
+ }
+ .bento-grid >:nth-child(3){
+    --bento-card-surface: var(--accent-base);
+    align-content: start;
+    justify-items: start;
+    text-align: start;
+    font-weight: bold;
+    grid-area: three;
+    
+    img{
+        margin-bottom: -124px;
+        width: 75%;
+    }
+     @media (width>900px) {
+          
+            img{
+                width: 100%;
+                
+            }
+
+         }
+    
+ }
+ .bento-grid > :nth-child(4){
+    --bento-card-surface: var(--primary-subdued);
+    grid-area: four;
+    @media (width>900px) {
+                    justify-items: start;
+                    text-align: start;
+                    align-content: center;
+                    align-items: center;
+
+        img{
+            width: 180%;
+            max-width: none;
+        }
+        
+       }
+
+  
+}
+
+ .bento-grid >:nth-child(5){
+    grid-area: five;
+    --bento-card-surface: var(--primary-base);
+    --bento-card-color: var(--white);
+    font-size: var(--fs-md);
+      
+   
+
+    img{
+        order: -1;
+        width: 75%;
+       
+    }   
+      @media (width>900px) {
+    justify-items: start;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 16px;
+    img{
+        width: 100%;
+    }
+    
+   }
+   
+   
+
+
+ }
+ .bento-grid>:nth-child(6){
+    grid-area: six;
+    align-content: start;
+    justify-items: start;
+    text-align: start;
+    h2{
+        
+        font-size: var(--fs-xl);
+    }
+    span{
+
+        display: block;
+        font-size: var(--fs-reg);
+    }
+    img{
+        width: 65%;
+    }
+           @media (width>960px) {
+ img{
+    width: 80%;
+ }
+
+           }
+ }
+ .bento-grid >:nth-child(7){
+    --bento-card-surface: var(--accent-subdued);
+    align-content: start;
+    text-align: start;
+    justify-items: start;
+    grid-area: seven;
+    h2{
+        font-size: var(--fs-md);
+    }
+    img{
+        width: 70%;
+    }
+    span{
+        font-style: italic;
+        color: var(--primary-base);
+    }
+       @media (width>900px) {
+            align-content: center;
+            img{
+                width: 100%;
+            }
+
+         }
+
+ }
+ .bento-grid >:nth-child(8){
+    grid-area: eight;
+    --bento-card-surface: var(--accent-base);
+    align-content: start;
+    text-align: start;
+    justify-items: start;
+    h2{
+        margin-bottom: 12px;
+    }
+
+    img{
+        width: 65%;
+    }
+    @media (width>900px) {
+            align-content: center;
+            img{
+                width: 100%;
+            }
+}
+
+
+    @layer utilities {
+  .visually-first {
+    order: -1;
+  }
+}
+}}
